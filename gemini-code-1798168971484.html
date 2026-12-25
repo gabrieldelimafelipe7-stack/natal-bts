@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felipe te enviou uma mensagem surpresa.</title>
+  <style>
+    :root {
+      --bg: #180c26;
+      --paper: #fff9f0;
+      --ink: #24132f;
+      --purple: #7d3cff;
+      --soft: #eadcff;
+      --gold: #d9b45a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(125, 60, 255, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(217, 180, 90, 0.18), transparent 45%),
+        var(--bg);
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-box {
+      background: rgba(255, 249, 240, 0.08);
+      border: 1px solid rgba(217, 180, 90, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .preview-domain {
+      font-size: 0.75rem;
+      color: var(--soft);
+      letter-spacing: 0.04em;
+    }
+
+    .preview-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--paper);
+    }
+
+    .card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hidden { display: none; }
+
+    .gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .gate h1 {
+      font-size: 1.35rem;
+      line-height: 1.35;
+    }
+
+    .gate p {
+      font-size: 0.92rem;
+      color: #5b3a78;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 8px 8px 22px;
+      box-shadow: 0 8px 18px rgba(36, 19, 47, 0.16);
+      transform: rotate(var(--r, 0deg));
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: #2b1642;
+    }
+
+    .polaroid span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      text-align: center;
+      color: #5b3a78;
+    }
+
+    .letter {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .letter .from {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #6b3fa0;
+    }
+
+    .letter .msg {
+      font-size: 1.42rem;
+      line-height: 1.38;
+      padding: 6px 0;
+    }
+
+    .letter .note {
+      font-size: 0.92rem;
+      color: #4d2f66;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn.alt {
+      background: #efe6ff;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .upload-row {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .upload-label {
+      font-size: 0.82rem;
+      color: #6b3fa0;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 249, 240, 0.08);
+      border: 1px solid rgba(217, 180, 90, 0.45);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .player button {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .player input { flex: 1; accent-color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="preview-box">
+      <span class="preview-domain">my-message.co/bz</span>
+      <strong class="preview-title">Felipe te enviou uma mensagem surpresa.</strong>
+    </header>
+
+    <section class="card">
+      <div class="gate" id="gate">
+        <h1>Felipe te enviou uma mensagem surpresa.</h1>
+        <p>Toque abaixo para abrir e ativar a música de Natal.</p>
+        <button class="btn" type="button" id="openBtn">Abra isto</button>
+      </div>
+
+      <div class="hidden" id="content">
+        <div class="polaroid-grid" id="polaroidGrid">
+          <figure class="polaroid" style="--r:-2.5deg">
+            <img src="af6d3aa9-06b5-461b-9a1d-309ba28c9915.jpeg" alt="Foto 1" />
+            <span>Felipe</span>
+          </figure>
+          <figure class="polaroid" style="--r:2deg">
+            <img src="IMG_0013_2.jpeg" alt="Foto 2" />
+            <span>BTS</span>
+          </figure>
+          <figure class="polaroid" style="--r:1.5deg">
+            <img src="IMG_0014_2.jpeg" alt="Foto 3" />
+            <span>BTS</span>
+          </figure>
+          <figure class="polaroid" style="--r:-2deg">
+            <img src="IMG_0015_2.jpeg" alt="Foto 4" />
+            <span>7 Integrantes</span>
+          </figure>
+        </div>
+
+        <article class="letter">
+          <p class="from">De Felipe para você</p>
+          <p class="msg">“eu e o BTS desejamos um feliz natal”</p>
+          <p class="note">Ainda não é namoro, mas vai ser — com todo o carinho.</p>
+          <button class="btn alt" type="button" id="backBtn">Voltar ao início</button>
+        </article>
+
+        <div class="upload-row">
+          <label class="upload-label">
+            Escolher as 4 fotos do aparelho
+            <input type="file" id="photoPicker" accept="image/*" multiple hidden />
+          </label>
+          <label class="upload-label">
+            Escolher arquivo de música (.mp3) do aparelho
+            <input type="file" id="audioPicker" accept="audio/*" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="player" aria-label="Música de Natal">
+      <button type="button" id="playBtn">Tocar</button>
+      <span id="status">Música pronta</span>
+      <input type="range" id="vol" min="0" max="1" step="0.05" value="0.7" aria-label="Volume" />
+    </section>
+
+    <audio id="bgMusic" src="musica-natal.mp3" loop preload="auto"></audio>
+  </main>
+
+  <script>
+    const gate = document.getElementById("gate");
+    const content = document.getElementById("content");
+    const openBtn = document.getElementById("openBtn");
+    const backBtn = document.getElementById("backBtn");
+    const playBtn = document.getElementById("playBtn");
+    const statusEl = document.getElementById("status");
+    const volEl = document.getElementById("vol");
+    const bgMusic = document.getElementById("bgMusic");
+    const photoPicker = document.getElementById("photoPicker");
+    const audioPicker = document.getElementById("audioPicker");
+
+    bgMusic.volume = Number(volEl.value);
+
+    function startMusic() {
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            playBtn.textContent = "Pausar";
+            statusEl.textContent = "Tocando...";
+          })
+          .catch(() => {
+            playBtn.textContent = "Tocar";
+            statusEl.textContent = "Toque em Tocar ou escolha um MP3";
+          });
+      }
+    }
+
+    function stopMusic() {
+      bgMusic.pause();
+      playBtn.textContent = "Tocar";
+      statusEl.textContent = "Em pausa";
+    }
+
+    openBtn.addEventListener("click", () => {
+      gate.classList.add("hidden");
+      content.classList.remove("hidden");
+      startMusic();
+    });
+
+    backBtn.addEventListener("click", () => {
+      content.classList.add("hidden");
+      gate.classList.remove("hidden");
+    });
+
+    playBtn.addEventListener("click", () => {
+      if (bgMusic.paused) startMusic();
+      else stopMusic();
+    });
+
+    volEl.addEventListener("input", () => {
+      bgMusic.volume = Number(volEl.value);
+    });
+
+    audioPicker.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      bgMusic.src = url;
+      startMusic();
+    });
+
+    photoPicker.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 4);
+      const imgs = document.querySelectorAll("#polaroidGrid img");
+      files.forEach((file, i) => {
+        if (!imgs[i]) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => { imgs[i].src = ev.target.result; };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
